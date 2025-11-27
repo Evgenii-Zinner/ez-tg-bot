@@ -1,0 +1,79 @@
+{
+    "root": {
+        "text": "Main Menu: Choose a category",
+        "buttons": [
+            [
+                {
+                    "text": "Products",
+                    "action": "goto",
+                    "target": "products"
+                },
+                {
+                    "text": "Services",
+                    "action": "goto",
+                    "target": "services"
+                }
+            ],
+            [
+                {
+                    "text": "Help",
+                    "action": "alert",
+                    "target": "Contact support@example.com"
+                },
+                {
+                    "text": "Exit Demo",
+                    "action": "main_menu",
+                    "target": ""
+                }
+            ]
+        ]
+    },
+    "products": {
+        "text": "Our Products:",
+        "buttons": [
+            [
+                {
+                    "text": "Electronics",
+                    "action": "alert",
+                    "target": "We have gadgets!"
+                },
+                {
+                    "text": "Clothing",
+                    "action": "alert",
+                    "target": "We have clothes!"
+                }
+            ],
+            [
+                {
+                    "text": "<< Back",
+                    "action": "goto",
+                    "target": "root"
+                }
+            ]
+        ]
+    },
+    "services": {
+        "text": "Our Services:",
+        "buttons": [
+            [
+                {
+                    "text": "Consulting",
+                    "action": "alert",
+                    "target": "Expert advice."
+                },
+                {
+                    "text": "Development",
+                    "action": "alert",
+                    "target": "We build bots!"
+                }
+            ],
+            [
+                {
+                    "text": "<< Back",
+                    "action": "goto",
+                    "target": "root"
+                }
+            ]
+        ]
+    }
+}

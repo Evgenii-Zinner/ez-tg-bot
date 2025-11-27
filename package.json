@@ -1,0 +1,19 @@
+{
+  "name": "ez-tg-bot",
+  "version": "0.1.0",
+  "description": "Telegram Q&A Bot",
+  "main": "index.js",
+  "scripts": {
+    "build": "cargo install -q worker-build && worker-build --release",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  },
+  "dependencies": {
+    "esbuild": "^0.27.0"
+  }
+}

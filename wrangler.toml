@@ -1,0 +1,12 @@
+name = "ez-tg-bot"
+main = "build/worker/shim.mjs"
+compatibility_date = "2024-11-25"
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[[kv_namespaces]]
+binding = "BOT_STATE"
+id = "6727cea245ef4c53978ed0f3d90c0e52"
+preview_id = "6727cea245ef4c53978ed0f3d90c0e52"
+
