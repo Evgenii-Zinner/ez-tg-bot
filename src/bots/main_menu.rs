@@ -20,8 +20,7 @@ pub async fn handle(state_machine: &StateMachine, chat_id: i64, token: &str) -> 
         .set_state(chat_id, UserState::default())
         .await?;
 
-    let text = "Welcome! Please choose an option:";
-
+    let text = format!("Welcome! Please choose an option:\n\n(P.S. Your Chat ID is: `{}`)", chat_id);
     // Create a custom keyboard with two rows of buttons
     let keyboard = vec![
         // First row: Q&A and Inline Demo buttons
@@ -46,5 +45,5 @@ pub async fn handle(state_machine: &StateMachine, chat_id: i64, token: &str) -> 
         one_time_keyboard: false, // Keep keyboard visible after button press
     });
 
-    send_message(chat_id, text, Some(reply_markup), token).await
+    send_message(chat_id, &text, Some(reply_markup), token).await
 }
