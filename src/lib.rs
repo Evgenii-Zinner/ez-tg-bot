@@ -73,12 +73,20 @@ pub async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
             // Always return 200 OK to Telegram to acknowledge receipt
             Response::ok("OK")
         })
-        .options_async("/api/notify", |req, _| async move {
+        .options_async("/api/notify", |req, ctx| async move {
+            let allowed_domain = match ctx.env.var("ALLOWED_ORIGIN") {
+                Ok(v) => v.to_string(),
+                Err(_) => "*".to_string(),
+            };
+            
             let origin = req.headers().get("Origin").ok().flatten().unwrap_or_default();
-            let allowed_origin = if origin.ends_with(".ezinner.com") || origin == "https://ezinner.com" {
+            
+            let allowed_origin = if allowed_domain == "*" {
+                if origin.is_empty() { "*".to_string() } else { origin }
+            } else if origin.ends_with(&format!(".{}", allowed_domain)) || origin == format!("https://{}", allowed_domain) {
                 origin
             } else {
-                "https://ezinner.com".to_string()
+                format!("https://{}", allowed_domain)
             };
 
             let headers = Headers::new();
@@ -140,11 +148,19 @@ pub async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
             }
 
             // Return CORS headers
+            let allowed_domain = match ctx.env.var("ALLOWED_ORIGIN") {
+                Ok(v) => v.to_string(),
+                Err(_) => "*".to_string(),
+            };
+            
             let origin = req.headers().get("Origin").ok().flatten().unwrap_or_default();
-            let allowed_origin = if origin.ends_with(".ezinner.com") || origin == "https://ezinner.com" {
+            
+            let allowed_origin = if allowed_domain == "*" {
+                if origin.is_empty() { "*".to_string() } else { origin }
+            } else if origin.ends_with(&format!(".{}", allowed_domain)) || origin == format!("https://{}", allowed_domain) {
                 origin
             } else {
-                "https://ezinner.com".to_string()
+                format!("https://{}", allowed_domain)
             };
 
             let headers = Headers::new();
